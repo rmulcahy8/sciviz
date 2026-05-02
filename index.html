@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowScope Lab | Scientific Visualization Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Scientific Visualization Portfolio Project</p>
+          <h1>FlowScope Lab</h1>
+          <p class="lede">
+            An interactive browser demo for exploring scalar and vector fields through
+            slice views, iso-contours, probes, and particle advection.
+          </p>
+          <div class="hero-tags">
+            <span>Scalar Fields</span>
+            <span>Vector Fields</span>
+            <span>Marching Squares</span>
+            <span>Streamlines</span>
+            <span>Time Steps</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-label">Portfolio Fit</div>
+          <ul>
+            <li>Translates simulation-style data into interactive visual assets</li>
+            <li>Demonstrates concepts adjacent to ParaView workflows</li>
+            <li>Built as a shareable work sample with zero backend setup</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="controls card">
+          <div class="card-title-row">
+            <h2>Controls</h2>
+            <button id="playToggle" class="ghost-button" type="button">Pause</button>
+          </div>
+
+          <label>
+            Dataset
+            <select id="datasetSelect">
+              <option value="vortex">Vortex Shedding</option>
+              <option value="plume">Thermal Plume</option>
+              <option value="chamber">Pressure Chamber</option>
+            </select>
+          </label>
+
+          <label>
+            Visualization
+            <select id="viewMode">
+              <option value="combined">Combined</option>
+              <option value="scalar">Scalar Only</option>
+              <option value="vectors">Vectors Only</option>
+              <option value="contours">Contours Only</option>
+            </select>
+          </label>
+
+          <label>
+            Slice Depth
+            <input id="sliceDepth" type="range" min="0" max="100" value="50" />
+          </label>
+
+          <label>
+            Time Step
+            <input id="timeStep" type="range" min="0" max="100" value="24" />
+          </label>
+
+          <label>
+            Iso Level
+            <input id="isoLevel" type="range" min="0" max="100" value="60" />
+          </label>
+
+          <label>
+            Vector Density
+            <input id="vectorDensity" type="range" min="8" max="24" value="14" />
+          </label>
+
+          <label>
+            Particle Count
+            <input id="particleCount" type="range" min="40" max="220" value="120" />
+          </label>
+
+          <div class="toggle-grid">
+            <label class="toggle">
+              <input id="showContours" type="checkbox" checked />
+              <span>Show Iso-Contours</span>
+            </label>
+            <label class="toggle">
+              <input id="showVectors" type="checkbox" checked />
+              <span>Show Vector Glyphs</span>
+            </label>
+            <label class="toggle">
+              <input id="showParticles" type="checkbox" checked />
+              <span>Show Particle Advection</span>
+            </label>
+          </div>
+
+          <div class="notes">
+            <h3>What This Emulates</h3>
+            <p>
+              Cross-sectional exploration of volumetric data, derived contour extraction,
+              field probing, and time-dependent flow inspection.
+            </p>
+          </div>
+        </aside>
+
+        <section class="visual-stage">
+          <div class="canvas-card card">
+            <div class="card-title-row">
+              <h2>Primary Slice View</h2>
+              <div class="microcopy">Click anywhere to move the probe</div>
+            </div>
+            <canvas id="mainCanvas" width="760" height="760" aria-label="Scientific visualization slice view"></canvas>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="card metrics-card">
+              <div class="card-title-row">
+                <h2>Field Metrics</h2>
+                <div class="microcopy" id="datasetLabel">Vortex Shedding</div>
+              </div>
+              <div class="metric-grid" id="metricGrid"></div>
+            </section>
+
+            <section class="card secondary-card">
+              <div class="card-title-row">
+                <h2>Volume Stack Preview</h2>
+                <div class="microcopy">Five sampled slices</div>
+              </div>
+              <canvas id="stackCanvas" width="520" height="200" aria-label="Volume stack preview"></canvas>
+            </section>
+
+            <section class="card secondary-card">
+              <div class="card-title-row">
+                <h2>Probe Plot</h2>
+                <div class="microcopy" id="probeLabel">Probe x: 0.50, y: 0.50</div>
+              </div>
+              <canvas id="plotCanvas" width="520" height="200" aria-label="Probe plot"></canvas>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <section class="writeup">
+        <article class="card">
+          <h2>Project Summary</h2>
+          <p>
+            FlowScope Lab focuses on scientific-visualization fundamentals rather than generic
+            frontend effects. The demo procedurally generates simulation-style fields and lets a
+            reviewer inspect them through the same interpretive moves common in ParaView-style
+            analysis: slicing, thresholding, contour extraction, vector inspection, and time
+            navigation.
+          </p>
+        </article>
+
+        <article class="card">
+          <h2>Techniques Used</h2>
+          <ul class="bullet-list">
+            <li>Scalar heatmap rendering on a dense grid</li>
+            <li>Marching-squares contour extraction for iso-lines</li>
+            <li>Vector glyph rendering with magnitude-aware scaling</li>
+            <li>RK2 particle advection to reveal flow directionality</li>
+            <li>Interactive probe sampling across the current slice</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>How To Position It</h2>
+          <p>
+            Use this as evidence of hands-on scientific visualization problem solving and comfort
+            with field-based data concepts. It is a strong adjacent sample for roles mentioning
+            ParaView or similar tooling, but it should not be framed as direct professional
+            ParaView production experience if you do not have that background.
+          </p>
+        </article>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
